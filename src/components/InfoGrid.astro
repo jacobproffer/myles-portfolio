@@ -1,31 +1,24 @@
 ---
 /* Colophon-style information table on the 12-column grid. */
-import { getHomePage, getSiteSettings } from "@lib/sanity";
+import { home, site, type Link } from "@lib/content";
 
-const home = await getHomePage(Astro.locals);
-const settings = await getSiteSettings(Astro.locals);
-const list = (items: string[] | undefined, fallback: string[]) => (items?.length ? items : fallback);
-
-type Item = string | { label: string; url: string };
-const socials: Item[] = settings.socials?.length
-  ? settings.socials
-  : ["Instagram", "LinkedIn", "Dribbble", "Are.na"];
+type Item = string | Link;
 
 const rows: { label: string; cols: { h: string; items: Item[] }[] }[] = [
   {
     label: "On the clock",
     cols: [
-      { h: "Services", items: list(home.services, ["Art Direction", "Brand Identity", "Website Design", "Motion Direction", "Campaign Concepting"]) },
-      { h: "Industries", items: list(home.industries, ["Lorem", "Ipsum", "Dolor Sit", "Amet"]) },
-      { h: "Recognition", items: list(home.recognition, ["(3) Lorem Awards", "(5) Ipsum SOTD", "(2) Dolor Honors"]) },
+      { h: "Services", items: home.services },
+      { h: "Industries", items: home.industries },
+      { h: "Recognition", items: home.recognition },
     ],
   },
   {
     label: "Off the clock",
     cols: [
-      { h: "Interests", items: list(home.interests, ["Music", "Film", "Photography", "Architecture", "Lorem"]) },
-      { h: "Socials", items: socials },
-      { h: "Currently", items: list(home.currently, ["Reading — Lorem Ipsum", "Listening — Dolor Sit"]) },
+      { h: "Interests", items: home.interests },
+      { h: "Socials", items: site.socials },
+      { h: "Currently", items: home.currently },
     ],
   },
   {

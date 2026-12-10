@@ -1,12 +1,8 @@
 ---
 /* A 3D text cylinder that rotates as you scroll. */
-import { getHomePage } from "@lib/sanity";
+import { home } from "@lib/content";
 
-const home = await getHomePage(Astro.locals);
-const capabilities = home.capabilities?.length
-  ? home.capabilities
-  : ["Art Direction", "Brand Identity", "Digital Design", "Motion Systems", "Campaigns", "Type & Layout", "Creative Direction"];
-const caption = home.capabilitiesCaption ?? "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.";
+const { capabilities, capabilitiesCaption: caption } = home;
 
 // The cylinder needs ~12 faces to read as a wheel, so cycle the list to fill it.
 const faces = Math.max(12, capabilities.length);

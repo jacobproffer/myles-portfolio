@@ -1,13 +1,8 @@
 ---
-import { getSiteSettings } from "@lib/sanity";
+import { site } from "@lib/content";
 
 const year = new Date().getFullYear();
-const settings = await getSiteSettings(Astro.locals);
-const email = settings.email ?? "hello@example.com";
-const location = settings.location ?? "Marquette, MI";
-const socials = settings.socials?.length
-  ? settings.socials
-  : [{ label: "Instagram", url: "#" }, { label: "LinkedIn", url: "#" }];
+const { email, location, socials } = site;
 ---
 
 <footer id="contact" class="relative overflow-hidden pt-[16vh]">
