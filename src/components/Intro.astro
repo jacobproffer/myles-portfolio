@@ -1,15 +1,8 @@
 ---
 /* Big statement paragraph with scroll-scrubbed word reveal + footnotes. */
-import { circled, getHomePage } from "@lib/sanity";
+import { circled, home } from "@lib/content";
 
-const home = await getHomePage(Astro.locals);
-const statement = home.introStatement?.[0];
-const footnotes = home.footnotes?.length
-  ? home.footnotes
-  : [
-      "Lorem ipsum dolor sit amet, the good idea usually arrives after the safe one.",
-      "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
-    ];
+const { introStatement, footnotes } = home;
 
 const markClasses: Record<string, string> = { serif: "serif-i", accent: "text-hit" };
 const supClass = "text-hit font-mono text-[0.25em] align-super";
@@ -21,20 +14,14 @@ const supClass = "text-hit font-mono text-[0.25em] align-super";
 
     <p class="display col-span-6 text-[clamp(2.25rem,6.4vw,7.5rem)] leading-[0.9] md:col-span-10" data-words>
       {
-        statement ? (
-          statement.children.map((child) =>
-            child._type === "footnoteRef" ? (
-              child.number && <sup class={supClass}>{circled(child.number)}</sup>
-            ) : child.marks?.length ? (
-              <span class:list={child.marks.map((m) => markClasses[m])}>{child.text}</span>
-            ) : (
-              child.text
-            ),
-          )
-        ) : (
-          <>
-            Lorem ipsum, I'm <span class="serif-i text-hit">Myles</span>. An art director shaping <span class="serif-i">brands</span><sup class={supClass}>①</sup> and digital worlds at <span class="serif-i">Elegant&nbsp;Seagulls</span><sup class={supClass}>②</sup>. Dolor sit amet, consectetur until it feels inevitable.
-          </>
+        introStatement.map((part) =>
+          typeof part === "string" ? (
+            part
+          ) : "footnote" in part ? (
+            <sup class={supClass}>{circled(part.footnote)}</sup>
+          ) : (
+            <span class:list={part.marks.map((m) => markClasses[m])}>{part.text}</span>
+          ),
         )
       }
     </p>

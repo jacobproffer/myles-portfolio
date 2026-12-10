@@ -1,11 +1,8 @@
 ---
 import { SEO, type Props as SEOProps } from "astro-seo";
-import { getSiteSettings, urlFor } from "@lib/sanity";
+import { site } from "@lib/content";
 
-const settings = await getSiteSettings(Astro.locals);
-const shareImage = settings.shareImage?.asset
-  ? urlFor(settings.shareImage).width(1200).height(630).fit("crop").url()
-  : new URL("/images/social.jpg", Astro.url).toString();
+const shareImage = new URL(site.shareImage, Astro.url).toString();
 const shareSize = { width: 1200, height: 630 };
 
 interface Props {
@@ -14,10 +11,10 @@ interface Props {
 
 const { seo } = Astro.props;
 
-const siteName = "Myles Kedrowski";
+const siteName = site.name;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const description =
-  seo?.description ?? settings.seoDescription ?? "Myles Kedrowski is the Art Director of Elegant Seagulls.";
+  seo?.description ?? site.seoDescription;
 ---
 
 <SEO

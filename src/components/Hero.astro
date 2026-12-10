@@ -1,5 +1,5 @@
 ---
-import { getHomePage, getSiteSettings } from "@lib/sanity";
+import { home, site } from "@lib/content";
 
 interface Props {
   first: string;
@@ -7,15 +7,8 @@ interface Props {
 }
 
 const { first, last } = Astro.props;
-const settings = await getSiteSettings(Astro.locals);
-const home = await getHomePage(Astro.locals);
-
-const role = settings.role ?? "Art Director";
-const company = settings.company ?? "Elegant Seagulls";
-const location = settings.location ?? "Marquette, MI";
-const available = settings.available ?? true;
-const availabilityText = settings.availabilityText || "Available for select projects";
-const blurb = home.heroBlurb ?? "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor.";
+const { role, company, location, available, availabilityText } = site;
+const blurb = home.heroBlurb;
 ---
 
 <section id="top" class="relative flex min-h-svh flex-col justify-end overflow-hidden pt-28 pb-[var(--margin)]" data-hero>
